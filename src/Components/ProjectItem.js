@@ -72,7 +72,7 @@ export default class ProjectItem extends HTMLElement {
             * { box-sizing: border-box; margin: 0; padding: 0; }
 
             .project-card {
-                border-top: 2px solid var(--secondary-color, #a6034f);
+                border-top: 2px solid var(--secondary-color, #262626);
                 padding: 2em 0;
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -108,7 +108,7 @@ export default class ProjectItem extends HTMLElement {
                 font-weight: 700;
                 letter-spacing: 0.15em;
                 text-transform: uppercase;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
             }
 
@@ -118,12 +118,12 @@ export default class ProjectItem extends HTMLElement {
                 overflow-x: auto;
                 min-width: 0;
                 scrollbar-width: thin;
-                scrollbar-color: var(--secondary-color, #a6034f) transparent;
+                scrollbar-color: var(--secondary-color, #262626) transparent;
             }
 
             .project-gallery::-webkit-scrollbar { height: 4px; }
             .project-gallery::-webkit-scrollbar-thumb {
-                background: var(--secondary-color, #a6034f);
+                background: var(--secondary-color, #262626);
                 border-radius: 2px;
             }
 
@@ -178,7 +178,7 @@ export default class ProjectItem extends HTMLElement {
             h2 {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 2em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 letter-spacing: 0.05em;
                 line-height: 1;
             }
@@ -189,13 +189,14 @@ export default class ProjectItem extends HTMLElement {
                 font-weight: 600;
                 letter-spacing: 0.12em;
                 text-transform: uppercase;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--secondary-color, #262626);
+                opacity: 0.7;
             }
 
             .project-tags {
                 font-family: 'Poppins', sans-serif;
                 font-size: 0.75em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
                 font-style: italic;
             }
@@ -261,7 +262,7 @@ export default class ProjectItem extends HTMLElement {
                 top: 1.2em;
                 right: 1.5em;
                 font-size: 2em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 line-height: 1;
                 user-select: none;
@@ -269,14 +270,14 @@ export default class ProjectItem extends HTMLElement {
                 transition: color 0.2s;
             }
 
-            .lightbox-close:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-close:hover { color: var(--secondary-color, #262626); }
 
             .lightbox-arrow {
                 position: fixed;
                 top: 50%;
                 transform: translateY(-50%);
                 font-size: 2.5em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 user-select: none;
                 padding: 0.2em 0.5em;
@@ -284,7 +285,7 @@ export default class ProjectItem extends HTMLElement {
                 transition: color 0.2s;
             }
 
-            .lightbox-arrow:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-arrow:hover { color: var(--secondary-color, #262626); }
             .lightbox-arrow.prev { left: 0.5em; }
             .lightbox-arrow.next { right: 0.5em; }
             .lightbox-arrow.hidden { display: none; }

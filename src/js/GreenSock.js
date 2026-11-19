@@ -37,34 +37,6 @@ anchorList.forEach((link) => {
     };
 });
 
-const navLinks = document.querySelectorAll('nav ul li div');
-
-navLinks.forEach((link) => {
-    let hoverTween = null;
-    const letters = link.querySelectorAll('.nav-link span');
-    link.addEventListener('mouseenter', () => {
-        if (hoverTween) hoverTween.kill();
-        hoverTween = gsap.to(letters, {
-            y: -26,
-            duration: 0.3,
-            stagger: 0.05,
-            ease: 'back.out(1.7)',
-            overwrite: 'auto',
-        });
-    });
-
-    link.addEventListener('mouseleave', () => {
-        if (hoverTween) hoverTween.kill();
-        hoverTween = gsap.to(letters, {
-            y: 0,
-            duration: 0.3,
-            stagger: -0.05,
-            ease: 'back.out(1.7)',
-            overwrite: 'auto',
-        });
-    });
-});
-
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
 gsap.to('#hero', {
@@ -177,21 +149,6 @@ if (cards.length > 0) {
         );
     });
 }
-const projectsSection = document.querySelector('.projects-section');
-
-gsap.from(projectsSection, {
-    scrollTrigger: {
-        trigger: '.lastCard',
-        start: 'top 50%',
-        toggleActions: 'play none none reverse',
-    },
-    opacity: 0,
-    y: 200,
-    // skewY: 27,
-    duration: 1.7,
-    ease: 'back.out(1.7)',
-});
-
 // Projects card: ambient dot-grid dissolve between the two preview images.
 // The dot grid's radius grows until neighboring dots fully overlap (opaque
 // coverage of the top image), then shrinks back to 0 (fully transparent,
@@ -216,7 +173,7 @@ if (projectsDotLayer && projectsDotCircle && !reduceMotion) {
         });
 
     ScrollTrigger.create({
-        trigger: '.projects-card',
+        trigger: '.work-nav-card--projects',
         start: 'top 90%',
         end: 'bottom 10%',
         onEnter: () => dotTween.play(),
@@ -225,99 +182,6 @@ if (projectsDotLayer && projectsDotCircle && !reduceMotion) {
         onLeaveBack: () => dotTween.pause(),
     });
 }
-
-const comfyuiSection = document.querySelector('.comfyui-section');
-
-gsap.from(comfyuiSection, {
-    scrollTrigger: {
-        trigger: '.comfyui-section',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse',
-    },
-    opacity: 0,
-    y: 200,
-    // skewY: 27,
-    duration: 1.7,
-    ease: 'back.out(1.7)',
-});
-
-const reelsSection = document.querySelectorAll('.reel-card');
-
-gsap.from(reelsSection, {
-    scrollTrigger: {
-        trigger: '.reelsAnim',
-        start: 'top 50%',
-        toggleActions: 'play none none reverse',
-    },
-    opacity: 0,
-    y: 200,
-    stagger: 0.2,
-    // skewY: 27,
-    duration: 1.7,
-    ease: 'back.out(1.7)',
-});
-
-const experimentItems = document.querySelectorAll('experiment-item');
-
-gsap.from(experimentItems, {
-    scrollTrigger: {
-        trigger: '.experimentContainer',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse',
-    },
-    opacity: 0,
-    y: 50,
-    stagger: 0.2,
-    duration: 0.8,
-    ease: 'power2.out',
-});
-// skill items
-gsap.from('.transition4', {
-    scrollTrigger: {
-        trigger: '.skills',
-        start: 'top bottom',
-        toggleActions: 'play none none reverse',
-    },
-    y: 50,
-    x: 2,
-    opacity: 0,
-    skewY: '10deg',
-    duration: 1.0,
-    stagger: 0.2,
-    ease: 'back.out(1.7)',
-});
-// portfolio items
-// gsap.from('.transition3', {
-//     scrollTrigger: {
-//         trigger: '.portfolio',
-//         start: 'top bottom',
-//     },
-//     y: 50,
-//     opacity: 0,
-//     duration: 1.2,
-//     stagger: 0.3,
-// });
-
-const portfolioItems = document.querySelectorAll('portfolio-item');
-
-portfolioItems.forEach((item) => {
-    // The actual visible content is inside the shadow DOM or appended children
-    // Since your component appends directly to 'this', we can animate 'item' or its children.
-    // Animating 'item' directly works well for visibility/position.
-
-    gsap.from(item, {
-        scrollTrigger: {
-            trigger: item,
-            start: 'top 80%', // Animate when top of item hits 80% of viewport height
-            toggleActions: 'play none none reverse', // Optional: play on enter, reverse on leave
-        },
-        y: 50,
-        // skewY: '10deg',
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power2.out', // smoother ease for entry
-    });
-});
 
 ScrollTrigger.sort();
 ScrollTrigger.refresh();

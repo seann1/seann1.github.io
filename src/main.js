@@ -7,9 +7,6 @@ import { initVimeoSketch } from './js/videoSketch.js';
 const canvasElm = document.getElementById('threeCanMain');
 const renderer = new THREE.WebGLRenderer({ canvas: canvasElm, alpha: true });
 import SVGComponent from './Components/SVGComponent';
-import PortfolioItem from './Components/PortfolioItem';
-import ExperimentItem from './Components/ExperimentItem';
-import SkillItem from './Components/SkillItem';
 
 import vertexShader from './shaders/snLogo/vertex.glsl?raw';
 import fragmentShader from './shaders/snLogo/fragment.glsl?raw';
@@ -26,38 +23,6 @@ initVimeoSketch().then(() => {
 });
 
 let model;
-/**
- * Initialize a marquee effect for an HTML element.
- *
- * @param {HTMLElement} element - The element to apply the marquee effect to.
- * @param {number} [repeatCount=7] - The number of times to repeat the element's content.
- * @param {number} [step=1] - The step size for the marquee animation.
- */
-const startMarquee = (element, repeatCount = 7, step = 1) => {
-    /**
-     * Function that animates the marquee effect.
-     */
-    const animateMarquee = () => {
-        position = position < width ? position + step : 1;
-        element.style.marginLeft = `${-position}px`;
-        element.style.overflow = 'hidden';
-        element.style.whiteSpace = 'nowrap';
-        requestAnimationFrame(animateMarquee);
-    };
-
-    let position = 0;
-    const space = '';
-    const content = element.innerHTML;
-    element.innerHTML = Array(repeatCount)
-        .fill(content + space)
-        .join('');
-    element.style.position = 'absolute';
-    const width = element.clientWidth + 1;
-    element.style.position = '';
-
-    // Start the marquee animation
-    animateMarquee();
-};
 
 const lenis = new Lenis({
     duration: 1.7, // Adjust the duration for smoothness
@@ -145,8 +110,6 @@ window.onload = function () {
     }, '50');
     // renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    // Example usages:
-    startMarquee(document.getElementById('marquee'), 32, 0.5); // Customize repeatCount and step
 };
 
 // ASCII --------------------------------------------------------
@@ -170,8 +133,7 @@ const shaderMaterial = new THREE.ShaderMaterial({
     vertexShader,
     fragmentShader,
     uniforms: {
-        // 0xa6034f
-        uBaseColor: { value: new THREE.Color(0xa6034f) },
+        uBaseColor: { value: new THREE.Color(0x3a3a3a) },
         uLightDir: { value: new THREE.Vector3(5, 5, 5).normalize() },
         uLightColor: { value: new THREE.Color(1, 1, 1) },
         uRimStrength: { value: 1.5 },
@@ -278,11 +240,11 @@ fillLight.position.set(-5, -2, -5);
 scene.add(fillLight);
 
 // Optional: point light for a localized glow effect
-const pointLight = new THREE.PointLight(0xa6034f, 2, 10); // using your brand color
+const pointLight = new THREE.PointLight(0xffffff, 2, 10);
 pointLight.position.set(0, 2, 2);
 scene.add(pointLight);
 
-camera.position.set(baseCamPos); // Basic starting position
+camera.position.copy(baseCamPos); // Basic starting position
 scene.add(camera);
 const clock = new THREE.Clock();
 
@@ -345,37 +307,6 @@ window.addEventListener('resize', () => {
     updateSize();
 });
 
-function updateCameraFromScroll() {
-    const scrollTop =
-        document.documentElement.scrollTop || document.body.scrollTop;
-    const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const s = docHeight > 0 ? scrollTop / docHeight : 0;
-
-    // baseCamPos and target defined elsewhere
-    const maxOffsetX = 1;
-    const maxOffsetY = 3;
-
-    const offsetX = maxOffsetX * s;
-    const offsetY = maxOffsetY * s;
-
-    camera.position.set(
-        baseCamPos.x - offsetX,
-        baseCamPos.y - offsetY,
-        baseCamPos.z
-    );
-    // Rotate model based on scroll
-    if (model) {
-        const maxSpin = Math.PI * 2; // full 360° spin over the full scroll range
-        model.userData.scrollRotationY = s * maxSpin;
-    }
-}
-updateCameraFromScroll();
-window.addEventListener('scroll', () => {
-    updateCameraFromScroll();
-});
-
 // const clock = new THREE.Clock();
 
 function animate() {
@@ -405,8 +336,6 @@ function animate() {
         targetRotation.x = mouse.y * tiltStrength;
         targetRotation.y = mouse.x * tiltStrength;
 
-        const scrollY = model.userData.scrollRotationY || 0;
-
         // Lerp current rotation toward target
         // Keep your existing Math.PI / 2 X offset by adding to it
         model.rotation.x = THREE.MathUtils.lerp(
@@ -419,8 +348,6 @@ function animate() {
             targetRotation.y,
             lerpSpeed
         );
-        model.rotation.z = scrollY * 5;
-
         // Keep particle spawn points locked to the logo's current orientation
         model.updateWorldMatrix(true, false);
         fireflyMaterial.uniforms.uLogoMatrix.value.copy(model.matrixWorld);

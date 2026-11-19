@@ -94,7 +94,7 @@ export default class ComfyUIItem extends HTMLElement {
             * { box-sizing: border-box; margin: 0; padding: 0; }
 
             .item {
-                border-top: 2px solid var(--secondary-color, #a6034f);
+                border-top: 2px solid var(--secondary-color, #262626);
                 padding: 2.5em 0;
             }
 
@@ -108,7 +108,7 @@ export default class ComfyUIItem extends HTMLElement {
             h2 {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 2.2em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 letter-spacing: 0.05em;
                 line-height: 1;
             }
@@ -119,13 +119,14 @@ export default class ComfyUIItem extends HTMLElement {
                 font-weight: 600;
                 letter-spacing: 0.12em;
                 text-transform: uppercase;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--secondary-color, #262626);
+                opacity: 0.7;
             }
 
             .tags {
                 font-family: 'Poppins', sans-serif;
                 font-size: 0.75em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
                 font-style: italic;
             }
@@ -153,7 +154,7 @@ export default class ComfyUIItem extends HTMLElement {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 1.1em;
                 letter-spacing: 0.08em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
             }
 
             .result-note {
@@ -184,7 +185,7 @@ export default class ComfyUIItem extends HTMLElement {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 1.1em;
                 letter-spacing: 0.08em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 margin-bottom: 0.6em;
             }
 
@@ -242,8 +243,8 @@ export default class ComfyUIItem extends HTMLElement {
                 position: absolute;
                 bottom: 0;
                 left: 0;
-                background: var(--secondary-color, #a6034f);
-                color: var(--main-color, #bfbdbd);
+                background: var(--secondary-color, #262626);
+                color: var(--main-color, #ececec);
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 0.8em;
                 letter-spacing: 0.1em;
@@ -281,7 +282,7 @@ export default class ComfyUIItem extends HTMLElement {
                 top: 1.2em;
                 right: 1.5em;
                 font-size: 2em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 line-height: 1;
                 user-select: none;
@@ -289,14 +290,14 @@ export default class ComfyUIItem extends HTMLElement {
                 transition: color 0.2s;
             }
 
-            .lightbox-close:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-close:hover { color: var(--secondary-color, #262626); }
 
             .lightbox-arrow {
                 position: fixed;
                 top: 50%;
                 transform: translateY(-50%);
                 font-size: 2.5em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 user-select: none;
                 padding: 0.2em 0.5em;
@@ -304,7 +305,7 @@ export default class ComfyUIItem extends HTMLElement {
                 transition: color 0.2s;
             }
 
-            .lightbox-arrow:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-arrow:hover { color: var(--secondary-color, #262626); }
             .lightbox-arrow.prev { left: 0.5em; }
             .lightbox-arrow.next { right: 0.5em; }
             .lightbox-arrow.hidden { display: none; }

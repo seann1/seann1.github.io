@@ -1,0 +1,20 @@
+@import 'fonts';
+@import 'variables';
+@import 'page-chrome';
+
+experiment-item {
+    display: block;
+}
+
+.experimentContainer {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    padding: 2em;
+
+    @media (max-width: 700px) {
+        padding: 1em;
+    }
+}

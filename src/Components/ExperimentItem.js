@@ -31,9 +31,9 @@ export default class ExperimentItem extends HTMLElement {
                 justify-content: flex-start;
                 align-items: flex-end;
                 div {
-                    background-color: var(--secondary-color);
-                    padding: 2px;
-                    color: var(--main-color);
+                    background-color: var(--main-color, #ececec);
+                    padding: 2px 6px;
+                    color: var(--secondary-color, #262626);
                 }
             }
 

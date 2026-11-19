@@ -1,6 +1,5 @@
 @import 'fonts';
 @import 'variables';
-@import 'skills';
 @import 'horizontalSection';
 //original main color: #6700ee
 // original accent color: #ff64cb
@@ -13,12 +12,6 @@
 
 body {
     overflow-x: hidden;
-}
-
-portfolio-item,
-experiment-item,
-skill-item {
-    display: block;
 }
 
 //#threeCanWrapper {
@@ -63,59 +56,63 @@ img {
     width: 100%;
 }
 
-.nav-container {
+.site-header {
     background: $secondary-color;
+    color: $main-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1em;
+    padding: 0.75em 1.5em;
 
     a {
         color: $main-color;
     }
-}
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     .logo {
         display: flex;
         align-items: center;
-        @media only screen and (max-width: 1050px) {
-            margin: 0.5rem;
-        }
         img {
-            padding: 0 1em;
-            height: 50px;
-        }
-        color: $main-color;
-        font-weight: bold;
-    }
-    nav {
-        display: flex;
-        align-items: center;
-
-        .nav-link-container {
-            height: 20px;
-            overflow: hidden;
-        }
-
-        .nav-link {
-            span {
-                display: inline-block; // Add this
-            }
-        }
-    }
-    ul {
-        display: flex;
-
-        a {
-            display: block;
-            padding: 0 1em;
+            height: 40px;
         }
     }
 }
 
-.social-header,
-.hero-design {
-    display: none;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.social-list {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+
+    img {
+        width: 20px;
+        display: block;
+    }
+}
+
+.resume-btn {
+    font-weight: bold;
+    font-size: 0.85em;
+    padding: 0.5em 1.2em;
+    border: 2px solid $tertiary-color;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    color: $tertiary-color;
+    white-space: nowrap;
+    transition:
+        background 0.2s,
+        color 0.2s;
+
+    &:hover {
+        background: $tertiary-color;
+        color: $secondary-color;
+    }
 }
 
 .hero {
@@ -134,11 +131,10 @@ header {
     display: flex;
     margin: 0 auto;
     font-weight: bold;
-    color: $tertiary-color;
+    color: $secondary-color;
     font-size: 1.1em;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.25);
 }
 
 section {
@@ -146,101 +142,10 @@ section {
     text-align: center;
 }
 
-.featured {
-    position: relative;
-    z-index: 3;
-}
-
-.subtitle {
-    margin-top: 2em;
-    text-transform: uppercase;
-    font-weight: bold;
-    color: $secondary-color;
-    letter-spacing: 0.2em;
-    font-size: 0.85em;
-}
-
-.featured-title {
-    color: black;
-    font-weight: bold;
-    font-size: 1.3em;
-    margin-top: -0.4em;
-    display: block;
-}
-
-.featured-desc {
-    color: black;
-    margin-bottom: 3em;
-    font-size: 0.9em;
-    line-height: 1.8em;
-    font-weight: 500;
-}
-.featured-desc-bottom {
-    color: black;
-    margin-bottom: 1em;
-    font-size: 0.9em;
-    line-height: 1.8em;
-    font-weight: 500;
-}
-
-.featured-desc {
-    margin-bottom: 2em;
-}
-
-.portfolio-container {
-    border-radius: 1em;
-    margin-bottom: 2em;
-}
-
 @media only screen and (max-width: 1050px) {
-    .portfolio-left {
-        margin-bottom: 1em;
-    }
     .meet {
         display: flex;
         flex-direction: column;
-    }
-}
-
-@media only screen and (min-width: 800px) {
-    .featured,
-    .portfolio {
-        text-align: left;
-        margin-bottom: -9em;
-    }
-    .featured,
-    .portfolio-container {
-        display: grid;
-        grid-template-columns: 40% auto;
-    }
-
-    .left,
-    .portfolio-left {
-        display: grid;
-        place-content: center;
-    }
-
-    .right {
-        margin-left: 2em;
-        margin-top: 1em;
-    }
-
-    .portfolio-container img {
-        margin-left: 2em;
-    }
-}
-.social-header-2 {
-    display: none;
-    @media only screen and (max-width: 1050px) {
-        display: block;
-        margin: 1em 0 0 1em;
-    }
-
-    ul {
-        display: flex;
-        justify-content: space-between;
-        width: 8em;
-        float: left;
     }
 }
 
@@ -251,36 +156,10 @@ body {
 }
 
 @media only screen and (min-width: 1050px) {
-    .nav-container {
-        display: grid;
-        grid-template-columns: 66% auto;
-        background: unset;
-
-        header {
-            background: $secondary-color;
-        }
-    }
-    .social-header {
-        padding: 2em 4em 2em 0;
-    }
     section {
         padding: 4em;
     }
 
-    .social-header {
-        display: block;
-
-        ul {
-            display: flex;
-            justify-content: space-between;
-            width: 7em;
-            float: right;
-
-            img {
-                width: 20px;
-            }
-        }
-    }
     .hero {
         display: grid;
         grid-template-columns: 66% auto;
@@ -304,23 +183,6 @@ body {
     .meet {
         margin: unset;
     }
-    .hero-design {
-        display: unset;
-        margin-left: -50%;
-        margin-top: 15%;
-        width: 100%;
-        z-index: 0;
-    }
-
-    .portfolio img {
-        float: right;
-        max-width: 500px;
-    }
-}
-
-header {
-    display: flex;
-    align-items: center;
 }
 
 @media only screen and (max-width: 800px) {
@@ -388,106 +250,6 @@ header {
 }
 .no-top-margin {
     margin-top: 0px;
-}
-
-.inner {
-    background-color: $accent-color;
-    padding: 1rem;
-}
-.noBackground {
-    background-color: unset;
-    padding: unset;
-}
-
-//.resume {
-//    font-size: 1.5em;
-//    margin-top: 10px;
-//    text-decoration: none;
-//    font-family: 'Poppins';
-//    color: #6e00ff;
-//}
-.resume-link {
-    a {
-        text-decoration: none;
-    }
-    display: flex;
-    margin-left: auto;
-    padding: 1em;
-    background-color: $secondary-color;
-    color: $main-color;
-    font-weight: bold;
-    border-radius: 30px 0 0 0;
-    @media only screen and (min-width: 1050px) {
-        display: none;
-    }
-}
-.resume-flex-container {
-    display: flex;
-    justify-content: flex-end;
-}
-.resume-link-2 {
-    a {
-        text-decoration: none;
-    }
-    display: flex;
-    justify-content: flex-end;
-    padding: 1em;
-    background-color: $secondary-color;
-    color: $main-color;
-    font-weight: bold;
-    border-radius: 0 0 0 30px;
-    @media only screen and (max-width: 1050px) {
-        display: none;
-    }
-}
-.github-repo-container {
-    align-items: center;
-    img {
-        float: left;
-        margin-left: 0;
-    }
-    display: flex;
-
-    @media only screen and (max-width: 800px) {
-        justify-content: center;
-    }
-}
-
-.github-link {
-    display: flex;
-    align-items: center;
-}
-.github-repo {
-    @media only screen and (max-width: 800px) {
-        width: 20px;
-    }
-    @media only screen and (min-width: 800px) {
-        width: 30px;
-    }
-}
-.view-on-github {
-    margin-left: 0.4em;
-    color: $secondary-color;
-    @media only screen and (min-width: 800px) {
-        font-size: 1em;
-    }
-    @media only screen and (max-width: 800px) {
-        font-size: 0.7em;
-    }
-    display: inline-block;
-
-    letter-spacing: 0.2em;
-    text-shadow: 2px 2px 8px white;
-}
-
-.button {
-    background-color: $secondary-color;
-    color: $accent-color;
-    padding: 1rem;
-    border: none;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
 }
 
 @keyframes gradient {
@@ -611,44 +373,59 @@ html.lenis {
     height: 3000px;
 }
 
-.marquee-wrapper {
-    overflow: hidden;
-    width: 100%;
-    margin: 0 auto;
-    top: 0;
-    #marquee {
-        background-color: $secondary-color;
-        color: $main-color;
-        font-weight: bolder;
-        font-size: 1rem;
-        font-style: italic;
-        font-family: 'Bebas Neue', sans-serif;
-        position: sticky;
-        line-height: 11px;
-    }
-}
-
 .navContainerWrapper {
     position: fixed;
 }
 
-.projects-section {
-    display: flex;
-    justify-content: center;
+.placeholder {
+    height: 12vh;
+}
 
-    .projects-card {
+.work {
+    padding-bottom: 1em;
+}
+
+.work-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+
+    .work-nav-card {
         position: relative;
-        width: 100%;
-        //max-width: 1200px;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         overflow: hidden;
         cursor: pointer;
-        font-weight: bold;
+        background-color: $secondary-color;
+        transition: opacity 0.3s ease;
 
+        &:hover {
+            opacity: 0.85;
+        }
+
+        &:hover .projects-preview-img {
+            transform: scale(1.05);
+        }
+    }
+
+    .work-nav-card-label {
+        position: relative;
+        z-index: 2;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        color: $tertiary-color;
+        padding: 0 1em;
+    }
+
+    .work-nav-card--projects {
         .projects-preview-stack {
-            position: relative;
-            width: 100%;
-            height: 330px;
-            overflow: hidden;
+            position: absolute;
+            inset: 0;
         }
 
         .projects-preview-img {
@@ -661,111 +438,16 @@ html.lenis {
             transition: transform 0.4s ease;
         }
 
-        // dot-grid dissolve: dots start big enough to fully overlap
-        // (opaque coverage) and shrink to 0 (fully transparent),
-        // revealing the base image underneath. The grid itself is skewed
-        // via the SVG pattern's patternTransform (see index.html), which
-        // shears the dots without distorting the masked photo. The dot
-        // radius is driven by GSAP animating the SVG circle's r attribute.
+        // dot-grid dissolve: see index.html for the SVG mask this drives.
         .projects-preview-img--dots {
             -webkit-mask-image: url(#projectsDotMask);
             mask-image: url(#projectsDotMask);
         }
 
-        .projects-card-label {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12vw;
-            color: $tertiary-color;
-        }
-
-        &:hover .projects-preview-img {
-            transform: scale(1.05);
+        .work-nav-card-label {
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
         }
     }
-}
-
-.comfyui-section {
-    display: flex;
-    justify-content: center;
-
-    .comfyui-card {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-        cursor: pointer;
-        font-weight: bold;
-        background-color: $secondary-color;
-        min-height: 200px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.3s ease;
-
-        &:hover {
-            opacity: 0.85;
-        }
-
-        .comfyui-card-label {
-            font-size: 8vw;
-            line-height: 1;
-            color: $tertiary-color;
-            font-family: 'Bebas Neue', sans-serif;
-            letter-spacing: 0.05em;
-        }
-    }
-}
-
-.reels-section {
-    display: flex;
-    gap: 2em;
-    justify-content: center;
-    //padding: 4em 2em;
-    flex-wrap: wrap;
-
-    .reel-card {
-        position: relative;
-        flex: 1;
-        min-width: 280px;
-        max-width: 600px;
-        overflow: hidden;
-        cursor: pointer;
-        font-weight: bold;
-
-        img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-
-            @media only screen and (max-width: 700px) {
-                height: 220px;
-            }
-        }
-
-        .reel-card-label {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            background-color: $secondary-color;
-            color: $main-color;
-            padding: 2px;
-        }
-
-        &:hover img {
-            transform: scale(1.05);
-        }
-    }
-}
-
-.experimentContainer {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
 }
 
 .loaderContainer {
@@ -798,8 +480,4 @@ html.lenis {
     color: $tertiary-color;
     text-align: center;
     margin-top: 8px;
-}
-
-.placeholder {
-    height: 30vh;
 }

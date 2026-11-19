@@ -38,7 +38,7 @@ export default class PortfolioItem extends HTMLElement {
                                 target="_blank"
                                 class="github-link"
                                 ><img
-                                    src="./images/github.svg"
+                                    src="/images/github.svg"
                                     class="github-repo"
                                     alt="Github"
                                 /><span class="view-on-github"

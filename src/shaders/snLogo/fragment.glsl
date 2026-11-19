@@ -25,16 +25,16 @@ void main() {
     float yellowMask = smoothstep(0.2,0.8, noiseValue);
     float blueMask = step(noiseValue, 0.4); // 1.0 if noiseValue is < 0.2, else 0.0
 
-    vec3 yellowColor = vec3(1.0,0.9,0.1);
-    vec3 darkBlueColor = vec3(0.0, 0.0, 0.5); // Define dark blue
+    vec3 highlightColor = vec3(0.92, 0.92, 0.92);
+    vec3 shadowColor = vec3(0.04, 0.04, 0.04);
 
-    vec3 baseColor = mix(uBaseColor, yellowColor, yellowMask);
-    baseColor = mix(baseColor, darkBlueColor, blueMask);
+    vec3 baseColor = mix(uBaseColor, highlightColor, yellowMask);
+    baseColor = mix(baseColor, shadowColor, blueMask);
 
     vec3 ambient = baseColor * 0.2;
     vec3 diffuse = baseColor * uLightColor * diff;
     vec3 specular = uLightColor * spec * 0.5;
-    vec3 rimColor = vec3(0.643, 0.012, 0.31) * rim;
+    vec3 rimColor = vec3(0.92, 0.92, 0.92) * rim;
 
     gl_FragColor = vec4(ambient + diffuse + specular + rimColor, 1.0);
 }
