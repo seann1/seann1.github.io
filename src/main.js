@@ -137,10 +137,13 @@ const shaderMaterial = new THREE.ShaderMaterial({
         uLightDir: { value: new THREE.Vector3(5, 5, 5).normalize() },
         uLightColor: { value: new THREE.Color(1, 1, 1) },
         uRimStrength: { value: 1.5 },
+        uPalette: { value: 1 }, // logo color by height: 0 = rainbow, 1 = background sketch colors
         uTime: { value: 0 },
-        uNoiseStrength: { value: 0.05 }, // small Z displacement
-        uNoiseFrequency: { value: 20.0 },
-        uNoiseFrequency2: { value: 5.0 },
+        uNoiseStrength: { value: 0.15 }, // how far the terraces push out
+        uNoiseSpeed: { value: 0.15 }, // how fast the noise drifts: lower = slower (was 0.3)
+        uSteps: { value: 6.0 }, // terrace levels per unit of height: higher = more, thinner steps
+        uNoiseFrequency: { value: 3.5 }, // animated in animate(); see there
+        uNoiseFrequency2: { value: 1.8 }, // where bumps appear: lower = bigger patches
     },
 });
 const ui = document.getElementById('loader-ui');
@@ -183,7 +186,7 @@ manager.onError = (url) => {
 ///////////////////
 
 const loader = new GLTFLoader(manager);
-const modelUrl = new URL('./models/sn-logo-remesh-7.glb', import.meta.url);
+const modelUrl = new URL('./models/sn-logo-qf.glb', import.meta.url);
 let mixer; // <-- animation mixer
 const target = new THREE.Vector3(0, 0, 0);
 const baseCamPos = new THREE.Vector3(0.05, 0, 1.2);
@@ -249,6 +252,7 @@ scene.add(camera);
 const clock = new THREE.Clock();
 
 // --- Firefly Particle System ---
+const SHOW_PARTICLES = false; // set to true to bring the firefly particles back
 const FIREFLY_COUNT = 150;
 
 const fireflyGeo = new THREE.BufferGeometry();
@@ -276,7 +280,9 @@ fireflyGeo.setAttribute('aSeed', new THREE.BufferAttribute(fireflySeeds, 3));
 const fireflyMaterial = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    // normal (not additive) blending so the palette colors show true on the
+    // gray background; additive washes yellow to white and hides dark purple
+    blending: THREE.NormalBlending,
     uniforms: {
         uTime: { value: 0 },
         uSize: { value: 18.0 * window.devicePixelRatio },
@@ -300,6 +306,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
 }
 
 const fireflies = new THREE.Points(fireflyGeo, fireflyMaterial);
+fireflies.visible = SHOW_PARTICLES; // hidden particles aren't drawn at all
 scene.add(fireflies);
 /// END FIREFLIES
 
@@ -319,9 +326,9 @@ function animate() {
     smoothMouse.lerp(targetMouse, 0.005);
     fireflyMaterial.uniforms.uMouse.value.copy(smoothMouse);
 
-    // Oscillate between 10 and 30
+    // Oscillate between 2 and 5 (lower = bigger, more zoomed-in spots)
     shaderMaterial.uniforms.uNoiseFrequency.value =
-        20.0 + Math.sin(elapsedTime * 0.1) * 20.0;
+        3.5 + Math.sin(elapsedTime * 0.1) * 1.5;
 
     const delta = clock.getDelta();
     if (mixer) {

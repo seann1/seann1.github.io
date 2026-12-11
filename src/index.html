@@ -38,49 +38,6 @@
         <!--        <title>Sean Niesen Web Developer</title>-->
     </head>
     <body>
-        <!-- Skewed dot-grid mask used for the PROJECTS card image dissolve.
-             Lives in an SVG <mask>/<pattern> (not a plain CSS mask) so the
-             dot grid can be sheared for a 3D look without distorting the
-             photos it masks. patternTransform only affects the mask's
-             coordinate space, not the masked image's own pixels. -->
-        <svg
-            aria-hidden="true"
-            style="position: absolute; width: 0; height: 0; overflow: hidden"
-        >
-            <defs>
-                <pattern
-                    id="projectsDotPattern"
-                    patternUnits="userSpaceOnUse"
-                    width="36"
-                    height="36"
-                    patternTransform="skewX(-18) scale(1, 0.88)"
-                >
-                    <circle
-                        id="projectsDotCircle"
-                        cx="18"
-                        cy="18"
-                        r="0"
-                        fill="#fff"
-                    />
-                </pattern>
-                <mask
-                    id="projectsDotMask"
-                    maskUnits="userSpaceOnUse"
-                    x="-2000"
-                    y="-2000"
-                    width="6000"
-                    height="6000"
-                >
-                    <rect
-                        x="-2000"
-                        y="-2000"
-                        width="6000"
-                        height="6000"
-                        fill="url(#projectsDotPattern)"
-                    />
-                </mask>
-            </defs>
-        </svg>
         <div id="vimeoSketchContainer"></div>
         <canvas id="threeCanMain"></canvas>
         <div class="fullscreen-overlay">
@@ -175,19 +132,7 @@
         <div class="placeholder"></div>
         <section id="work" class="work">
             <div class="work-nav">
-                <a href="projects/index.html" class="work-nav-card work-nav-card--projects">
-                    <div class="projects-preview-stack">
-                        <img
-                            class="projects-preview-img projects-preview-img--base"
-                            src="/images/projects/WLF-2026/WLF-1.jpg"
-                            alt="Projects preview"
-                        />
-                        <img
-                            class="projects-preview-img projects-preview-img--dots"
-                            src="/images/projects/NextNW/NextNW-1.jpg"
-                            alt="Projects preview"
-                        />
-                    </div>
+                <a href="projects/index.html" class="work-nav-card">
                     <div class="work-nav-card-label">Projects</div>
                 </a>
                 <a href="reels/index.html" class="work-nav-card">

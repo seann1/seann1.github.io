@@ -12,6 +12,8 @@ uniform float uTime;
 uniform float uNoiseStrength;
 uniform float uNoiseFrequency;
 uniform float uNoiseFrequency2;
+uniform float uSteps; // terrace levels per unit of height: higher = more, thinner steps
+uniform float uNoiseSpeed; // how fast the noise drifts over time
 
 varying vec2 vUv;
 varying vec3 vNormal;
@@ -80,17 +82,23 @@ float cnoise(vec3 P) {
 
 void main() {
     vUv = uv;
-    vNormal = normal;
+    // view space, to match vPosition / viewDir in the fragment shader
+    vNormal = normalize(normalMatrix * normal);
 
     vec3 pos = position;
 
     // Sample noise using XY position + time for animation
-    float noise = cnoise(vec3(pos.x * uNoiseFrequency, pos.z * uNoiseFrequency, uTime*0.3));
-    float noise2 = cnoise(vec3(pos.x * uNoiseFrequency2, pos.z * uNoiseFrequency2, uTime*0.3));
+    float noise = cnoise(vec3(pos.x * uNoiseFrequency, pos.z * uNoiseFrequency, uTime * uNoiseSpeed));
+    float noise2 = cnoise(vec3(pos.x * uNoiseFrequency2, pos.z * uNoiseFrequency2, uTime * uNoiseSpeed));
 //    vNoise = noise;
-    float mask = step(0.2, noise2);
-    vNoise = noise * mask;
-    vec3 displacedPosition = position + vec3(0.0, noise * mask * uNoiseStrength, 0.0);
+    // soft falloff instead of a hard on/off step, so displaced areas blend in
+    float mask = smoothstep(-0.4, 0.4, noise2);
+    float height = noise * mask; // roughly -1..1, smooth
+    vNoise = height; // passed unsnapped so the fragment shader can draw crisp bands and contour lines
+
+    // Snap to whole terrace levels (Minecraft-style steps) before displacing
+    float stepped = floor(height * uSteps + 0.5) / uSteps;
+    vec3 displacedPosition = position + vec3(0.0, stepped * uNoiseStrength, 0.0);
     vPosition = (modelViewMatrix * vec4(displacedPosition, 1.0)).xyz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(displacedPosition, 1.0);
 }

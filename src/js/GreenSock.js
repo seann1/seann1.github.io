@@ -149,39 +149,5 @@ if (cards.length > 0) {
         );
     });
 }
-// Projects card: ambient dot-grid dissolve between the two preview images.
-// The dot grid's radius grows until neighboring dots fully overlap (opaque
-// coverage of the top image), then shrinks back to 0 (fully transparent,
-// revealing the base image beneath). The grid is skewed via the SVG
-// pattern's patternTransform (see index.html), so radius is animated on
-// the SVG <circle> itself rather than a CSS custom property.
-const projectsDotLayer = document.querySelector('.projects-preview-img--dots');
-const projectsDotCircle = document.getElementById('projectsDotCircle');
-const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-if (projectsDotLayer && projectsDotCircle && !reduceMotion) {
-    gsap.set(projectsDotCircle, { attr: { r: 0 } });
-
-    const dotTween = gsap
-        .timeline({ repeat: -1, yoyo: true, repeatDelay: 1, paused: true })
-        .to(projectsDotCircle, {
-            attr: { r: 34 },
-            duration: 3,
-            ease: 'power2.inOut',
-        });
-
-    ScrollTrigger.create({
-        trigger: '.work-nav-card--projects',
-        start: 'top 90%',
-        end: 'bottom 10%',
-        onEnter: () => dotTween.play(),
-        onEnterBack: () => dotTween.play(),
-        onLeave: () => dotTween.pause(),
-        onLeaveBack: () => dotTween.pause(),
-    });
-}
-
 ScrollTrigger.sort();
 ScrollTrigger.refresh();

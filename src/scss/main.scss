@@ -386,27 +386,23 @@ html.lenis {
 }
 
 .work-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 2px;
 
     .work-nav-card {
         position: relative;
-        min-height: 220px;
+        min-height: 150px;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
         cursor: pointer;
-        background-color: $secondary-color;
+        background-color: #000;
         transition: opacity 0.3s ease;
 
         &:hover {
             opacity: 0.85;
-        }
-
-        &:hover .projects-preview-img {
-            transform: scale(1.05);
         }
     }
 
@@ -420,33 +416,6 @@ html.lenis {
         text-align: center;
         color: $tertiary-color;
         padding: 0 1em;
-    }
-
-    .work-nav-card--projects {
-        .projects-preview-stack {
-            position: absolute;
-            inset: 0;
-        }
-
-        .projects-preview-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        // dot-grid dissolve: see index.html for the SVG mask this drives.
-        .projects-preview-img--dots {
-            -webkit-mask-image: url(#projectsDotMask);
-            mask-image: url(#projectsDotMask);
-        }
-
-        .work-nav-card-label {
-            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
-        }
     }
 }
 
