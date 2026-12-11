@@ -1,12 +1,12 @@
-import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */import"./reel-c517e403.js";class z extends HTMLElement{constructor(){super();const y=this.getAttribute("title")||"",b=this.getAttribute("model")||"",u=this.getAttribute("tags")||"",k=this.getAttribute("description")||"",d=this.getAttribute("before")||"";let c=[];try{c=JSON.parse(this.getAttribute("results")||"[]")}catch{}let l=[];try{l=JSON.parse(this.getAttribute("workflows")||"[]")}catch{}let r=[];try{r=JSON.parse(this.getAttribute("gallery")||"[]")}catch{}const a=this.attachShadow({mode:"open"}),s=[];let p="";if(c.length)c.forEach(e=>{d&&s.push({src:d,label:"Before"}),e.workflow&&s.push({src:e.workflow,label:"Workflow"}),e.after&&s.push({src:e.after,label:"After"})}),p=c.map((e,h)=>{const o=h*3,t=e.note?`<p class="result-note">${e.note}</p>`:"";return`
+import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */class z extends HTMLElement{constructor(){super();const y=this.getAttribute("title")||"",b=this.getAttribute("model")||"",u=this.getAttribute("tags")||"",k=this.getAttribute("description")||"",c=this.getAttribute("before")||"";let d=[];try{d=JSON.parse(this.getAttribute("results")||"[]")}catch{}let a=[];try{a=JSON.parse(this.getAttribute("workflows")||"[]")}catch{}let r=[];try{r=JSON.parse(this.getAttribute("gallery")||"[]")}catch{}const l=this.attachShadow({mode:"open"}),s=[];let p="";if(d.length)d.forEach(e=>{c&&s.push({src:c,label:"Before"}),e.workflow&&s.push({src:e.workflow,label:"Workflow"}),e.after&&s.push({src:e.after,label:"After"})}),p=d.map((e,h)=>{const o=h*3,t=e.note?`<p class="result-note">${e.note}</p>`:"";return`
                 <div class="result">
                     <div class="result-header">
                         <span class="result-label">${e.label||""}</span>
                         ${t}
                     </div>
                     <div class="result-row">
-                        ${d?`<div class="media-item" data-index="${o}">
-                            <img src="${d}" alt="Before" />
+                        ${c?`<div class="media-item" data-index="${o}">
+                            <img src="${c}" alt="Before" />
                             <span class="media-label">Before</span>
                         </div>`:""}
                         ${e.workflow?`<div class="media-item" data-index="${o+1}">
@@ -18,10 +18,10 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                             <span class="media-label">After</span>
                         </div>`:""}
                     </div>
-                </div>`}).join("");else if(l.length||r.length){l.forEach((o,t)=>s.push({src:o,label:`Workflow ${t+1}`})),r.forEach((o,t)=>s.push({src:o,label:`Result ${t+1}`}));const e=l.length?`
+                </div>`}).join("");else if(a.length||r.length){a.forEach((o,t)=>s.push({src:o,label:`Workflow ${t+1}`})),r.forEach((o,t)=>s.push({src:o,label:`Result ${t+1}`}));const e=a.length?`
                 <div class="section-label">Workflows</div>
                 <div class="workflow-row">
-                    ${l.map((o,t)=>`
+                    ${a.map((o,t)=>`
                         <div class="media-item" data-index="${t}">
                             <img src="${o}" alt="Workflow ${t+1}" />
                             <span class="media-label">Workflow ${t+1}</span>
@@ -30,16 +30,16 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 <div class="section-label">Results</div>
                 <div class="results-grid">
                     ${r.map((o,t)=>`
-                        <div class="media-item" data-index="${l.length+t}">
+                        <div class="media-item" data-index="${a.length+t}">
                             <img src="${o}" alt="Result ${t+1}" />
                             <span class="media-label">Result ${t+1}</span>
                         </div>`).join("")}
-                </div>`:"";p=e+h}const $=b?`<p class="model-tag">Model: ${b}</p>`:"",L=u?`<p class="tags">${u}</p>`:"";a.innerHTML=`
+                </div>`:"";p=e+h}const $=b?`<p class="model-tag">Model: ${b}</p>`:"",L=u?`<p class="tags">${u}</p>`:"";l.innerHTML=`
             <style>
             * { box-sizing: border-box; margin: 0; padding: 0; }
 
             .item {
-                border-top: 2px solid var(--secondary-color, #a6034f);
+                border-top: 2px solid var(--secondary-color, #262626);
                 padding: 2.5em 0;
             }
 
@@ -53,7 +53,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
             h2 {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 2.2em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 letter-spacing: 0.05em;
                 line-height: 1;
             }
@@ -64,13 +64,14 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 font-weight: 600;
                 letter-spacing: 0.12em;
                 text-transform: uppercase;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--secondary-color, #262626);
+                opacity: 0.7;
             }
 
             .tags {
                 font-family: 'Poppins', sans-serif;
                 font-size: 0.75em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
                 font-style: italic;
             }
@@ -98,7 +99,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 1.1em;
                 letter-spacing: 0.08em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
             }
 
             .result-note {
@@ -129,7 +130,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 1.1em;
                 letter-spacing: 0.08em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 margin-bottom: 0.6em;
             }
 
@@ -187,8 +188,8 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 position: absolute;
                 bottom: 0;
                 left: 0;
-                background: var(--secondary-color, #a6034f);
-                color: var(--main-color, #bfbdbd);
+                background: var(--secondary-color, #262626);
+                color: var(--main-color, #ececec);
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 0.8em;
                 letter-spacing: 0.1em;
@@ -226,7 +227,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 top: 1.2em;
                 right: 1.5em;
                 font-size: 2em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 line-height: 1;
                 user-select: none;
@@ -234,14 +235,14 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 transition: color 0.2s;
             }
 
-            .lightbox-close:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-close:hover { color: var(--secondary-color, #262626); }
 
             .lightbox-arrow {
                 position: fixed;
                 top: 50%;
                 transform: translateY(-50%);
                 font-size: 2.5em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 user-select: none;
                 padding: 0.2em 0.5em;
@@ -249,7 +250,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 transition: color 0.2s;
             }
 
-            .lightbox-arrow:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-arrow:hover { color: var(--secondary-color, #262626); }
             .lightbox-arrow.prev { left: 0.5em; }
             .lightbox-arrow.next { right: 0.5em; }
             .lightbox-arrow.hidden { display: none; }
@@ -270,4 +271,4 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 <span class="lightbox-arrow prev" id="lb-prev">&#8592;</span>
                 <div class="lightbox-inner" id="lb-inner"></div>
                 <span class="lightbox-arrow next" id="lb-next">&#8594;</span>
-            </div>`;const m=a.getElementById("lightbox"),f=a.getElementById("lb-inner"),E=a.getElementById("lb-close"),v=a.getElementById("lb-prev"),w=a.getElementById("lb-next");let i=0;const A=e=>{i=e,n(),m.classList.add("open"),document.addEventListener("keydown",x)},g=()=>{m.classList.remove("open"),f.innerHTML="",document.removeEventListener("keydown",x)},n=()=>{f.innerHTML="";const e=document.createElement("img");e.src=s[i].src,e.alt=s[i].label,f.appendChild(e),v.classList.toggle("hidden",i===0),w.classList.toggle("hidden",i===s.length-1)},x=e=>{e.key==="Escape"&&g(),e.key==="ArrowLeft"&&i>0&&(i--,n()),e.key==="ArrowRight"&&i<s.length-1&&(i++,n())};a.querySelectorAll(".media-item").forEach(e=>{e.addEventListener("click",()=>A(Number(e.dataset.index)))}),E.addEventListener("click",g),v.addEventListener("click",()=>{i--,n()}),w.addEventListener("click",()=>{i++,n()}),m.addEventListener("click",e=>{e.target===m&&g()})}}customElements.define("comfyui-item",z);
+            </div>`;const m=l.getElementById("lightbox"),f=l.getElementById("lb-inner"),E=l.getElementById("lb-close"),v=l.getElementById("lb-prev"),w=l.getElementById("lb-next");let i=0;const A=e=>{i=e,n(),m.classList.add("open"),document.addEventListener("keydown",x)},g=()=>{m.classList.remove("open"),f.innerHTML="",document.removeEventListener("keydown",x)},n=()=>{f.innerHTML="";const e=document.createElement("img");e.src=s[i].src,e.alt=s[i].label,f.appendChild(e),v.classList.toggle("hidden",i===0),w.classList.toggle("hidden",i===s.length-1)},x=e=>{e.key==="Escape"&&g(),e.key==="ArrowLeft"&&i>0&&(i--,n()),e.key==="ArrowRight"&&i<s.length-1&&(i++,n())};l.querySelectorAll(".media-item").forEach(e=>{e.addEventListener("click",()=>A(Number(e.dataset.index)))}),E.addEventListener("click",g),v.addEventListener("click",()=>{i--,n()}),w.addEventListener("click",()=>{i++,n()}),m.addEventListener("click",e=>{e.target===m&&g()})}}customElements.define("comfyui-item",z);

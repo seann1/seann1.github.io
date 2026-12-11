@@ -1,10 +1,10 @@
-import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */import"./reel-c517e403.js";class z extends HTMLElement{constructor(){super();const l=this.getAttribute("title")||"",f=this.getAttribute("subtitle")||"",b=this.getAttribute("tags")||"",w=this.getAttribute("description")||"",o=this.attachShadow({mode:"open"}),p=e=>{try{return JSON.parse(this.getAttribute(e)||"[]")}catch{return[]}},a=p("pictures-before"),g=p("pictures-after"),u=a.length>0||g.length>0,c=u?[...a,...g]:p("pictures"),h=(e,t)=>typeof e=="string"?`<img src="${e}" alt="${l}" data-index="${t}" class="gallery-thumb" />`:e.type==="youtube"?`
+import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */class z extends HTMLElement{constructor(){super();const s=this.getAttribute("title")||"",f=this.getAttribute("subtitle")||"",b=this.getAttribute("tags")||"",w=this.getAttribute("description")||"",o=this.attachShadow({mode:"open"}),p=e=>{try{return JSON.parse(this.getAttribute(e)||"[]")}catch{return[]}},a=p("pictures-before"),g=p("pictures-after"),u=a.length>0||g.length>0,c=u?[...a,...g]:p("pictures"),h=(e,t)=>typeof e=="string"?`<img src="${e}" alt="${s}" data-index="${t}" class="gallery-thumb" />`:e.type==="youtube"?`
                     <div class="gallery-thumb vimeo-thumb" data-index="${t}">
-                        <img src="https://img.youtube.com/vi/${e.id}/hqdefault.jpg" alt="${l}" />
+                        <img src="https://img.youtube.com/vi/${e.id}/hqdefault.jpg" alt="${s}" />
                         <div class="play-icon">▶</div>
                     </div>`:e.type==="short"?`
                     <div class="gallery-thumb vimeo-thumb short-thumb" data-index="${t}">
-                        <img src="https://img.youtube.com/vi/${e.id}/hqdefault.jpg" alt="${l}" />
+                        <img src="https://img.youtube.com/vi/${e.id}/hqdefault.jpg" alt="${s}" />
                         <div class="play-icon">▶</div>
                     </div>`:"",j=u?`
                 <div class="gallery-group">
@@ -19,7 +19,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
             * { box-sizing: border-box; margin: 0; padding: 0; }
 
             .project-card {
-                border-top: 2px solid var(--secondary-color, #a6034f);
+                border-top: 2px solid var(--secondary-color, #262626);
                 padding: 2em 0;
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -55,7 +55,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 font-weight: 700;
                 letter-spacing: 0.15em;
                 text-transform: uppercase;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
             }
 
@@ -65,12 +65,12 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 overflow-x: auto;
                 min-width: 0;
                 scrollbar-width: thin;
-                scrollbar-color: var(--secondary-color, #a6034f) transparent;
+                scrollbar-color: var(--secondary-color, #262626) transparent;
             }
 
             .project-gallery::-webkit-scrollbar { height: 4px; }
             .project-gallery::-webkit-scrollbar-thumb {
-                background: var(--secondary-color, #a6034f);
+                background: var(--secondary-color, #262626);
                 border-radius: 2px;
             }
 
@@ -125,7 +125,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
             h2 {
                 font-family: 'Bebas Neue', 'Poppins', sans-serif;
                 font-size: 2em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 letter-spacing: 0.05em;
                 line-height: 1;
             }
@@ -136,13 +136,14 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 font-weight: 600;
                 letter-spacing: 0.12em;
                 text-transform: uppercase;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--secondary-color, #262626);
+                opacity: 0.7;
             }
 
             .project-tags {
                 font-family: 'Poppins', sans-serif;
                 font-size: 0.75em;
-                color: var(--secondary-color, #a6034f);
+                color: var(--secondary-color, #262626);
                 opacity: 0.7;
                 font-style: italic;
             }
@@ -208,7 +209,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 top: 1.2em;
                 right: 1.5em;
                 font-size: 2em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 line-height: 1;
                 user-select: none;
@@ -216,14 +217,14 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 transition: color 0.2s;
             }
 
-            .lightbox-close:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-close:hover { color: var(--secondary-color, #262626); }
 
             .lightbox-arrow {
                 position: fixed;
                 top: 50%;
                 transform: translateY(-50%);
                 font-size: 2.5em;
-                color: var(--tertiary-color, #b7ff00);
+                color: var(--tertiary-color, #ffffff);
                 cursor: pointer;
                 user-select: none;
                 padding: 0.2em 0.5em;
@@ -231,7 +232,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 transition: color 0.2s;
             }
 
-            .lightbox-arrow:hover { color: var(--secondary-color, #a6034f); }
+            .lightbox-arrow:hover { color: var(--secondary-color, #262626); }
             .lightbox-arrow.prev { left: 0.5em; }
             .lightbox-arrow.next { right: 0.5em; }
             .lightbox-arrow.hidden { display: none; }
@@ -241,7 +242,7 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 <div class="project-media">${j}</div>
                 <div class="project-info">
                     <div class="project-title-group">
-                        <h2>${l}</h2>
+                        <h2>${s}</h2>
                         ${L}
                     </div>
                     ${k}
@@ -254,4 +255,4 @@ import"./modulepreload-polyfill-3cfb730f.js";/* empty css                 */impo
                 <span class="lightbox-arrow prev" id="lb-prev">&#8592;</span>
                 <div class="lightbox-inner" id="lb-inner"></div>
                 <span class="lightbox-arrow next" id="lb-next">&#8594;</span>
-            </div>`;const d=o.getElementById("lightbox"),s=o.getElementById("lb-inner"),$=o.getElementById("lb-close"),y=o.getElementById("lb-prev"),v=o.getElementById("lb-next");let i=0;const E=e=>{i=e,n(),d.classList.add("open"),document.addEventListener("keydown",x)},m=()=>{d.classList.remove("open"),s.innerHTML="",document.removeEventListener("keydown",x)},n=()=>{s.innerHTML="";const e=c[i],t=typeof e=="object"&&e.type==="short";if(s.classList.toggle("portrait",t),typeof e=="string"){const r=document.createElement("img");r.src=e,r.alt=l,s.appendChild(r)}else if(e.type==="youtube"||e.type==="short"){const r=document.createElement("iframe");r.src=`https://www.youtube.com/embed/${e.id}?autoplay=1`,r.allow="autoplay; fullscreen; picture-in-picture",s.appendChild(r)}y.classList.toggle("hidden",i===0),v.classList.toggle("hidden",i===c.length-1)},x=e=>{e.key==="Escape"&&m(),e.key==="ArrowLeft"&&i>0&&(i--,n()),e.key==="ArrowRight"&&i<c.length-1&&(i++,n())};o.querySelectorAll(".gallery-thumb").forEach(e=>{e.addEventListener("click",()=>E(Number(e.dataset.index)))}),$.addEventListener("click",m),y.addEventListener("click",()=>{i--,n()}),v.addEventListener("click",()=>{i++,n()}),d.addEventListener("click",e=>{e.target===d&&m()})}}customElements.define("project-item",z);
+            </div>`;const d=o.getElementById("lightbox"),l=o.getElementById("lb-inner"),$=o.getElementById("lb-close"),y=o.getElementById("lb-prev"),v=o.getElementById("lb-next");let i=0;const E=e=>{i=e,n(),d.classList.add("open"),document.addEventListener("keydown",x)},m=()=>{d.classList.remove("open"),l.innerHTML="",document.removeEventListener("keydown",x)},n=()=>{l.innerHTML="";const e=c[i],t=typeof e=="object"&&e.type==="short";if(l.classList.toggle("portrait",t),typeof e=="string"){const r=document.createElement("img");r.src=e,r.alt=s,l.appendChild(r)}else if(e.type==="youtube"||e.type==="short"){const r=document.createElement("iframe");r.src=`https://www.youtube.com/embed/${e.id}?autoplay=1`,r.allow="autoplay; fullscreen; picture-in-picture",l.appendChild(r)}y.classList.toggle("hidden",i===0),v.classList.toggle("hidden",i===c.length-1)},x=e=>{e.key==="Escape"&&m(),e.key==="ArrowLeft"&&i>0&&(i--,n()),e.key==="ArrowRight"&&i<c.length-1&&(i++,n())};o.querySelectorAll(".gallery-thumb").forEach(e=>{e.addEventListener("click",()=>E(Number(e.dataset.index)))}),$.addEventListener("click",m),y.addEventListener("click",()=>{i--,n()}),v.addEventListener("click",()=>{i++,n()}),d.addEventListener("click",e=>{e.target===d&&m()})}}customElements.define("project-item",z);
