@@ -189,7 +189,7 @@ const loader = new GLTFLoader(manager);
 const modelUrl = new URL('./models/sn-logo-qf.glb', import.meta.url);
 let mixer; // <-- animation mixer
 const target = new THREE.Vector3(0, 0, 0);
-const baseCamPos = new THREE.Vector3(0.05, 0, 1.2);
+const baseCamPos = new THREE.Vector3(0, 0, 1.2); // x must be 0 or the logo sits off-center
 
 loader.load(
     modelUrl.href,
